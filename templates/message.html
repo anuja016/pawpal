@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Message
+{% endblock %}
+
+{% block main %}
+    <h2 class='left'>To: {{ user.username }}</h2>
+    <hr>
+    <form action="/message" method="post">
+        <input type="hidden" name="to" value="{{ user.id }}">
+        <div class="mb-3">
+            <textarea class="form-control w-100" name="message" placeholder="Write something..." rows="8"></textarea>
+        </div>
+        <div class="d-flex justify-content-end">
+            <button class="btn btn-primary" type="submit">Send</button>
+        </div>
+    </form>
+{% endblock %}

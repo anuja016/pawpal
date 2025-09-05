@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Message
+{% endblock %}
+
+{% block main %}
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <span><strong>{{ message.sender_username }}</strong> → <strong>{{ message.receiver_username }}</strong></span>
+            <small>{{ message.timestamp }}</small>
+        </div>
+        <div class="card-body text-start">
+            <p class="card-text fs-5">{{ message.message }}</p>
+        </div>
+        <div class="card-footer text-end">
+            <a href="/mail" class="btn btn-sm btn-outline-secondary">Back to Mail</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit Profile
+{% endblock %}
+
+{% block main %}
+    <h1>Edit Profile</h1>
+    <form action="/edit" method="post" enctype="multipart/form-data">
+        
+        <!-- Select which field to update -->
+        <div class="mb-3">
+            <select class="form-select mx-auto w-auto" name="field" required>
+                <option disabled selected value="">Select what to change</option>
+                <option value="username">Username</option>
+                <option value="fullname">Full name</option>
+                <option value="dogname">Dog name</option>
+                <option value="description">Description</option>
+                <option value="password">Password</option>
+                <option value="profile_pic">Profile Picture</option>
+            </select>
+        </div>
+
+        <!-- Input for new value -->
+        <div class="mb-3">
+            <textarea class="form-control mx-auto w-auto" name="updated" placeholder="Enter new value" rows="3"></textarea>
+        </div>
+
+        <!-- File input (only used if profile picture is selected) -->
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" type="file" name="profile_pic">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+    </form>
+{% endblock %}

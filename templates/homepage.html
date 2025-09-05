@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+
+{% block main %}
+<div class="container">
+    <!-- Profile Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="row g-0">
+            <!-- Profile Picture -->
+            <div class="col-md-3 text-center p-3">
+                <img src="{{ url_for('static', filename='uploads/' ~ user.profile_pic) }}"
+                     class="img-fluid rounded"
+                     alt="Profile Picture">
+            </div>
+
+            <!-- User Info -->
+            <div class="col-md-9 p-3">
+                <h3>{{ user.fullname }}</h3>
+                <p class="text-muted">@{{ user.username }}</p>
+                <p><strong>Dog:</strong> {{ user.dogname }} ({{ user.dogbreed }})</p>
+                <p>{{ user.description }}</p>
+
+                <form action="/add" method="get" class="d-inline">
+                    <button class="btn btn-primary mt-3">Add Photos</button>
+                </form>
+                <form action="/delete" method="get" class="d-inline">
+                    <button class="btn btn-danger mt-3">Delete Photos</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery -->
+    <h5 class="mb-3">Gallery</h5>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        {% for photo in photos %}
+            <div class="col">
+                <div class="border rounded overflow-hidden" style="aspect-ratio: 1/1;">
+                    <img src="{{ url_for('static', filename='uploads/' ~ photo.photo) }}"
+                         class="img-fluid h-100 w-100"
+                         style="object-fit: cover;"
+                         alt="Gallery Image">
+                </div>
+            </div>
+        {% else %}
+            <p class="text-muted">No photos yet. Add some!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

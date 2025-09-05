@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Explore
+{% endblock %}
+
+{% block main %}
+<div class="container w-50 mx-auto">
+    <input autocomplete="off" autofocus id="search_bar" placeholder="Search user" type="text" class="form-control mb-3">
+
+    <ul class="list-group" id="results"></ul>
+</div>
+
+<script>
+    let input = document.querySelector("#search_bar");
+
+    input.addEventListener('input', async function() {
+        let query = input.value.trim();
+
+        // If input is empty, clear the list and return
+        if (!query) {
+            document.querySelector('#results').innerHTML = '';
+            return;
+        }
+
+        let response = await fetch('/search?q=' + encodeURIComponent(query));
+        let users = await response.json();
+
+        let html = '';
+
+        if (users.length === 0) {
+            html = '<li class="list-group-item text-muted">No users found</li>';
+        } else {
+            for (let user of users) {
+                html += `
+                    <li class="list-group-item">
+                        <a href="/profile/${user.id}" class="fw-bold text-dark text-decoration-none">
+                            ${user.username}
+                        </a>
+                    </li>`;
+            }
+        }
+
+        document.querySelector('#results').innerHTML = html;
+    });
+</script>
+
+<style>
+    #results li {
+        transition: background-color 0.2s ease-in-out;
+        cursor: pointer;
+        text-align: left;
+    }
+
+    #results li:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}
